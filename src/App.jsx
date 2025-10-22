@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 
 const API_URL = import.meta.env.DEV
@@ -26,20 +26,32 @@ function App() {
 
       const data = await res.json();
       if (data.success) {
-        console.log("✅ Scraping completed:", data);
+        console.log("Scraping completed:", data);
         setStatus("Scraping completed successfully!");
         setDownloadLink(`${API_URL}${data.downloadUrl}`);
       } else {
-        console.error("❌ Scraping failed:", data.error);
+        console.error("Scraping failed:", data.error);
         setStatus("Scraping failed. Check console for details.");
       }
     } catch (err) {
-      console.error("❌ Request failed:", err);
+      console.error("Request failed:", err);
       setStatus("Network or server error. See console.");
     } finally {
       setIsRunning(false);
     }
   };
+
+  // Auto-download when downloadLink updates
+  useEffect(() => {
+    if (!downloadLink) return;
+    const link = document.createElement("a");
+    link.href = downloadLink;
+    link.download = "";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setDownloadLink(null);
+  }, [downloadLink]);
 
   return (
     <div className="container">
@@ -54,6 +66,7 @@ function App() {
           placeholder="e.g. travel agencies in Bangalore"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          disabled={isRunning}
         />
 
         <button
@@ -65,12 +78,6 @@ function App() {
         </button>
 
         <div className="status">{status}</div>
-
-        {downloadLink && (
-          <a href={downloadLink} download>
-            Download Results
-          </a>
-        )}
       </div>
 
       <footer>
