@@ -10,9 +10,14 @@ function App() {
   const [status, setStatus] = useState("Idle...");
   const [downloadLink, setDownloadLink] = useState(null);
   const [isRunning, setIsRunning] = useState(false);
+  const [controller, setController] = useState(null);
 
   const startScraping = async () => {
     if (!query.trim()) return alert("Enter a query or URL!");
+
+    const abortController = new AbortController();
+    setController(abortController);
+
     setIsRunning(true);
     setStatus("Scraping in progress...");
     setDownloadLink(null);
@@ -22,26 +27,31 @@ function App() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query }),
+        signal: abortController.signal,
       });
 
       const data = await res.json();
       if (data.success) {
-        console.log("Scraping completed:", data);
         setStatus("Scraping completed successfully!");
         setDownloadLink(`${API_URL}${data.downloadUrl}`);
       } else {
-        console.error("Scraping failed:", data.error);
         setStatus("Scraping failed. Check console for details.");
+        console.error("Scraping failed:", data.error);
       }
     } catch (err) {
-      console.error("Request failed:", err);
-      setStatus("Network or server error. See console.");
+      if (err.name === "AbortError") {
+        setStatus("Scraping cancelled by user.");
+      } else {
+        console.error("Request failed:", err);
+        setStatus("Network or server error. See console.");
+      }
     } finally {
       setIsRunning(false);
+      setController(null);
     }
   };
 
-  // Auto-download when downloadLink updates
+  // Auto-download CSV
   useEffect(() => {
     if (!downloadLink) return;
     const link = document.createElement("a");
@@ -69,15 +79,36 @@ function App() {
           disabled={isRunning}
         />
 
-        <button
-          className="primary"
-          onClick={startScraping}
-          disabled={isRunning}
-        >
-          {isRunning ? "Scraping..." : "Start Scraping"}
-        </button>
+        <div className="row">
+          <button
+            className="primary"
+            onClick={startScraping}
+            disabled={isRunning}
+          >
+            {isRunning ? "Scraping..." : "Start Scraping"}
+          </button>
 
-        <div className="status">{status}</div>
+          {isRunning && (
+            <button
+              className="secondary"
+              onClick={() => controller?.abort()}
+            >
+              Cancel
+            </button>
+          )}
+        </div>
+
+        <div
+          className={`status ${
+            status.includes("success")
+              ? "success"
+              : status.includes("failed") || status.includes("error")
+              ? "error"
+              : "info"
+          }`}
+        >
+          {status}
+        </div>
       </div>
 
       <footer>
