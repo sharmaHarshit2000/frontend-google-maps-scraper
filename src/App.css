@@ -1,0 +1,213 @@
+/* Global resets and fonts */
+* {
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0; 
+}
+
+body {
+  display: flex;
+  justify-content: center;      
+  align-items: flex-start;    
+  min-height: 100vh;
+  background: repeating-linear-gradient(
+    135deg,
+    #8b5cf6,
+    #6366f1 300px,
+    #0ea5e9 600px,
+    #8b5cf6 900px
+  );
+  background-attachment: fixed;
+  color: #1e293b;
+  padding: 20px; 
+}
+
+/* Main container */
+.container {
+  width: 100%;
+  max-width: 1000px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 40px 50px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.6s ease;
+  margin: 20px auto; 
+}
+
+@media (min-width: 1600px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    padding: 25px 20px;
+  }
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 2.4rem;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  background-clip: text;      
+  -webkit-background-clip: text; 
+  color: transparent;       
+  -webkit-text-fill-color: transparent; /
+}
+
+header .subtitle {
+  color: #475569;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+/* Card */
+.card {
+  width: 100%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  font-size: 1.1rem;
+  background: #fff;
+  color: #111827;
+  transition: all 0.2s ease;
+}
+
+input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+/* Row buttons */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+button {
+  flex: 1;
+  padding: 16px 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  transition: all 0.25s ease;
+}
+
+button.primary {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+
+button.primary:hover {
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  transform: scale(1.03);
+}
+
+button.danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+button.danger:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  transform: scale(1.03);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Log box */
+.log-container {
+  margin-top: 10px;
+  background: #0f172a;
+  border-radius: 12px;
+  padding: 20px;
+  height: 250px;
+  overflow-y: auto;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+.log {
+  white-space: pre-wrap;
+  font-family: "Roboto Mono", monospace;
+  color: #dbeafe;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Progress bar */
+#progress-container {
+  margin-top: 15px;
+  background: #e2e8f0;
+  height: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  transition: width 0.4s ease;
+}
+
+/* Status box */
+.status {
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 1.1rem;
+  background-color: #f1f5f9;
+  color: #334155;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: 25px;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
